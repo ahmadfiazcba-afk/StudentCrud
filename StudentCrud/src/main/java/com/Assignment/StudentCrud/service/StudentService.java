@@ -2,18 +2,16 @@ package com.Assignment.StudentCrud.service;
 
 import com.Assignment.StudentCrud.entity.Student;
 import com.Assignment.StudentCrud.repository.StudentRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class StudentService {
 
     private final StudentRepository repo;
-
-    public StudentService(StudentRepository repo) {
-        this.repo = repo;
-    }
 
     public Student saveStudent(Student student) {
         return repo.save(student);

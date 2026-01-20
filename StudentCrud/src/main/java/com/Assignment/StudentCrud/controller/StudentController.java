@@ -2,22 +2,20 @@ package com.Assignment.StudentCrud.controller;
 
 import com.Assignment.StudentCrud.entity.Student;
 import com.Assignment.StudentCrud.service.StudentService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/students")
+@RequiredArgsConstructor
 public class StudentController {
 
     private final StudentService service;
 
-    public StudentController(StudentService service) {
-        this.service = service;
-    }
-
     @PostMapping
-    public Student addStudent(@RequestBody Student student) {
+    public Student addStudent(@RequestBody Student student)       {
         return service.saveStudent(student);
     }
 
