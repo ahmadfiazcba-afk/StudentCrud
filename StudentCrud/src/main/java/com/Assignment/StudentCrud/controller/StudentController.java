@@ -24,7 +24,6 @@ public class StudentController {
         return service.getAllStudents();
     }
 
-
     @GetMapping("/{rollNo}")
     public Student getStudent(@PathVariable int rollNo) {
         return service.getStudentByRollNo(rollNo);
